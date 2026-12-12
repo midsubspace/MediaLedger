@@ -1,2 +1,5 @@
 # MediaLedger continuation prompt
 Continue development from https://github.com/midsubspace/MediaLedger. Review repository documentation, commits, Actions and Notion https://app.notion.com/p/43439b3335278190ae31dd6e7e56ddc1 before changes. All 40 feature decisions approved; planning complete, next 0.1 foundation. No verified build yet. SwiftUI, SwiftData, TMDB, local-first, bundle com.midsubspace.medialedger. Owned library strictly owned only; watch tracker includes unowned. Preserve data and manual overrides. Update GitHub and Notion after every build, record CI and device testing, rollback and next step, and refresh this prompt. Stable requires user confirmation. Follow recommended routine decisions. Target $0 recurring cost.
+## Latest checkpoint
+0.1 Build 1 source committed; CI and device testing not yet verified.
+Commit 5d120b60e50eed6becda55252b4e4c5842ead1b7. Review Actions, download unsigned IPA and sideload; test owned/unowned entries and persistence after restart. Do not mark stable until user confirms. Next 0.2 only after foundation validation.
