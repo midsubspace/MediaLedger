@@ -1,0 +1,19 @@
+name: MediaLedger
+options:
+  deploymentTarget:
+    iOS: "17.0"
+targets:
+  MediaLedger:
+    type: application
+    platform: iOS
+    sources: [MediaLedger]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.midsubspace.medialedger
+        MARKETING_VERSION: "0.1"
+        CURRENT_PROJECT_VERSION: "1"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: MediaLedger
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SWIFT_VERSION: "5.0"
