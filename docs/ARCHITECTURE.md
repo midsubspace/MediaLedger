@@ -1,0 +1,2 @@
+# Architecture (planned)
+SwiftUI, SwiftData, TMDB, Keychain. Separate metadata, ownership, purchase transactions, viewing events, queues and universe orders. Preserve stable IDs and manual overrides. Use migrations and backups; never reset user data. No required account or telemetry. Detailed schema pending 0.1.
