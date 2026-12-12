@@ -1,5 +1,5 @@
 # MediaLedger
-Personal iOS movie and TV collection tracker for Fandango at Home owned titles. 0.1 Build 1 source committed; CI and device testing not yet verified.
+Personal iOS movie and TV collection tracker for Fandango at Home owned titles. 0.2 Build 2 source committed; CI/device verification pending.
 
 ## Documentation
 - [Project specification](docs/PROJECT_SPEC.md)
