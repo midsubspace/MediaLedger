@@ -14,6 +14,7 @@ struct RootView: View {
                 .tabItem { Label("Finances", systemImage: "chart.bar") }
             NavigationStack {
                 Form {
+                    Section("Metadata") { NavigationLink("Discover with TMDB") { DiscoveryView() } }
                     Section("About") {
                         LabeledContent("Version", value: Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "0.2")
                         LabeledContent("Build", value: Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "2")
