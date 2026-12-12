@@ -4,21 +4,21 @@ import SwiftData
 struct RootView: View {
     var body: some View {
         TabView {
-            NavigationStack { ContentUnavailableView("MediaLedger", systemImage: "film.stack", description: Text("Your collection dashboard will appear here." )).navigationTitle("Home") }
+            NavigationStack { LedgerSummary() }
                 .tabItem { Label("Home", systemImage: "house") }
             NavigationStack { LibraryView() }
                 .tabItem { Label("Library", systemImage: "books.vertical") }
             NavigationStack { TrackerView() }
                 .tabItem { Label("Tracker", systemImage: "play.circle") }
-            NavigationStack { ContentUnavailableView("Finances", systemImage: "chart.bar", description: Text("Planned for version 0.5.")).navigationTitle("Finances") }
+            NavigationStack { LedgerSummary(financial: true) }
                 .tabItem { Label("Finances", systemImage: "chart.bar") }
             NavigationStack {
                 Form {
                     Section("About") {
-                        LabeledContent("Version", value: Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "0.1")
-                        LabeledContent("Build", value: Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "1")
+                        LabeledContent("Version", value: Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "0.2")
+                        LabeledContent("Build", value: Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "2")
                     }
-                    Section("Development") { Text("Foundation build. Metadata, viewing and financial tools are not yet implemented.") }
+                    Section("Development") { Text("Development build. Tap a title to manage ownership, viewing and purchases.") }
                 }.navigationTitle("Settings")
             }.tabItem { Label("Settings", systemImage: "gear") }
         }
@@ -26,20 +26,22 @@ struct RootView: View {
 }
 
 struct LibraryView: View {
+    @State private var search = ""
     @Query(sort: \MediaTitle.name) private var titles: [MediaTitle]
     @Query private var ownership: [Ownership]
     var body: some View {
         let ownedIDs = Set(ownership.map(\.titleID))
-        let owned = titles.filter { ownedIDs.contains($0.id) }
+        let owned = titles.filter { ownedIDs.contains($0.id) && (search.isEmpty || $0.name.localizedCaseInsensitiveContains(search)) }
         List(owned, id: \.id) { title in
-            VStack(alignment: .leading) { Text(title.name); Text(title.kind).font(.caption).foregroundStyle(.secondary) }
+            NavigationLink { TitleDetails(title: title) } label: { VStack(alignment: .leading) { Text(title.name); Text(title.kind).font(.caption).foregroundStyle(.secondary) } }
         }
         .overlay { if owned.isEmpty { ContentUnavailableView("No owned titles", systemImage: "film", description: Text("Add an owned title from Tracker.")) } }
-        .navigationTitle("Library")
+        .navigationTitle("Library").searchable(text: $search)
     }
 }
 
 struct TrackerView: View {
+    @State private var search = ""
     @Environment(\.modelContext) private var context
     @Query(sort: \MediaTitle.name) private var titles: [MediaTitle]
     @Query private var ownership: [Ownership]
@@ -50,7 +52,7 @@ struct TrackerView: View {
     var body: some View {
         let ownedIDs = Set(ownership.map(\.titleID))
         List {
-            Section("Add test title") {
+            Section("Add title") {
                 TextField("Title", text: $name)
                 Picker("Type", selection: $kind) { Text("Movie").tag("Movie"); Text("TV Show").tag("TV Show") }
                 Toggle("Owned", isOn: $owned)
@@ -58,14 +60,16 @@ struct TrackerView: View {
                 if !errorMessage.isEmpty { Text(errorMessage).foregroundStyle(.red) }
             }
             Section("All tracked titles") {
-                ForEach(titles, id: \.id) { title in
-                    VStack(alignment: .leading) {
-                        Text(title.name)
-                        Text(ownedIDs.contains(title.id) ? "Owned" : "Unowned").font(.caption).foregroundStyle(.secondary)
+                ForEach(titles.filter { search.isEmpty || $0.name.localizedCaseInsensitiveContains(search) }, id: \.id) { title in
+                    NavigationLink { TitleDetails(title: title) } label: {
+                        VStack(alignment: .leading) {
+                            Text(title.name)
+                            Text(ownedIDs.contains(title.id) ? "Owned" : "Unowned").font(.caption).foregroundStyle(.secondary)
+                        }
                     }
                 }
             }
-        }.navigationTitle("Tracker")
+        }.navigationTitle("Tracker").searchable(text: $search)
     }
     private func addTitle() {
         let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
